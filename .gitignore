@@ -1,0 +1,28 @@
+# ===== JAVA / SPRING =====
+target/
+*.log
+*.class
+*.jar
+*.war
+
+# ===== MAVEN =====
+.mvn/
+!/.mvn/wrapper/maven-wrapper.jar
+
+# ===== NODE / ANGULAR =====
+node_modules/
+dist/
+.angular/
+coverage/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.iml
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== ENV =====
+.env
