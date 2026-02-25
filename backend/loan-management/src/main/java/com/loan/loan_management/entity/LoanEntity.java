@@ -1,6 +1,7 @@
 package com.loan.loan_management.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
@@ -26,12 +27,12 @@ public class LoanEntity {
     private Long userId;
 
     @NotNull
-    @Min(1)
+    @DecimalMin(value = "0.01")
     @Column(name = "loan_amount", nullable = false)
     private BigDecimal loanAmount;
 
     @NotNull
-    @Min(1)
+    @DecimalMin(value = "0.01")
     @Column(name = "interest_rate", nullable = false)
     private BigDecimal interestRate;
 
