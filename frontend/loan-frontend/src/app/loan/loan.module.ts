@@ -1,11 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LoanListComponent } from './loan-list/loan-list.component';
-
-
 
 @NgModule({
-  declarations: [LoanListComponent],
+  declarations: [],
   imports: [
     CommonModule
   ]
