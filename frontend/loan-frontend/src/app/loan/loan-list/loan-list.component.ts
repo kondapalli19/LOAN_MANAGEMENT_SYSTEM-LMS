@@ -1,33 +1,40 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LoanService } from '../../services/loan-service.service';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-loan-list',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './loan-list.component.html',
   styleUrls: ['./loan-list.component.css']
 })
 export class LoanListComponent implements OnInit {
 
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeModal();
+  }
+
   // ── Data ──────────────────────────────────────────────────────
   loans: any[] = [];
   totalRecords = 0;
-  totalPages   = 0;
+  totalPages = 0;
+  isModalOpen = false;
+  loanForm!: FormGroup;
 
   // ── Pagination state ──────────────────────────────────────────
   page = 0;
   size = 10;
 
   // ── UI state ──────────────────────────────────────────────────
-  isDark        = false;
-  isLoading     = false;
-  searchQuery   = '';
-  statusFilter  = '';
-  skeletonRows  = [1, 2, 3, 4, 5];
+  isDark = false;
+  isLoading = false;
+  searchQuery = '';
+  statusFilter = '';
+  skeletonRows = [1, 2, 3, 4, 5];
 
   // ── Avatar colors ─────────────────────────────────────────────
   private readonly avatarPalette = [
@@ -35,17 +42,22 @@ export class LoanListComponent implements OnInit {
     '#059669', '#b45309', '#dc2626', '#9333ea'
   ];
 
-  constructor(private loanService: LoanService, private router: Router) {}
+  constructor(private loanService: LoanService, private router: Router, private fb: FormBuilder ) { }
 
   ngOnInit(): void {
+    this.loanForm = this.fb.group({
+    userId:       [1, [Validators.required, Validators.min(1)]],
+    loanAmount:   [null, [Validators.required, Validators.min(1)]],
+    tenureMonths: [null, [Validators.required, Validators.min(1)]],
+  });
     this.loadLoans();
   }
 
   // ── Computed getters ──────────────────────────────────────────
-  get totalLoans():    number { return this.totalRecords; }
-  get totalAmount():   number { return this.loans.reduce((s, l) => s + (l.loanAmount  ?? 0), 0); }
+  get totalLoans(): number { return this.totalRecords; }
+  get totalAmount(): number { return this.loans.reduce((s, l) => s + (l.loanAmount ?? 0), 0); }
   get approvedCount(): number { return this.loans.filter(l => l.status === 'APPROVED').length; }
-  get approvedPct():   number {
+  get approvedPct(): number {
     return this.loans.length
       ? Math.round((this.approvedCount / this.loans.length) * 100)
       : 0;
@@ -68,15 +80,43 @@ export class LoanListComponent implements OnInit {
     return Array.from(pages).sort((a, b) => a - b);
   }
 
+  get estimatedEmi(): number {
+  const { loanAmount, tenureMonths } = this.loanForm.value;
+  if (!loanAmount || !tenureMonths) return 0;
+  const r = 8.5 / 12 / 100;
+  const n = tenureMonths;
+  return loanAmount * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+}
+
+isInvalid(field: string): boolean {
+  const c = this.loanForm.get(field);
+  return !!(c && c.invalid && (c.dirty || c.touched));
+}
+
+submitLoan(): void {
+  if (this.loanForm.invalid) {
+    this.loanForm.markAllAsTouched();
+    return;
+  }
+  this.loanService.createLoan(this.loanForm.value).subscribe({
+    next: (res) => {
+      console.log('Loan created', res);
+      this.closeModal();
+      this.loadLoans();
+    },
+    error: (err) => console.error(err)
+  });
+}
+
   // ── Data loading ──────────────────────────────────────────────
   loadLoans(): void {
     this.isLoading = true;
     this.loanService.getLoansByUser(1, this.page, this.size).subscribe({
       next: (res) => {
-        this.loans        = res.content      ?? [];
-        this.totalPages   = res.totalPages   ?? 0;
+        this.loans = res.content ?? [];
+        this.totalPages = res.totalPages ?? 0;
         this.totalRecords = res.totalElements ?? res.totalRecords ?? this.loans.length;
-        this.isLoading    = false;
+        this.isLoading = false;
       },
       error: () => { this.isLoading = false; }
     });
@@ -98,16 +138,26 @@ export class LoanListComponent implements OnInit {
   }
 
   // ── Filters ───────────────────────────────────────────────────
-  onSearch(): void       { this.page = 0; this.loadLoans(); }
+  onSearch(): void { this.page = 0; this.loadLoans(); }
   onFilterChange(): void { this.page = 0; this.loadLoans(); }
 
   // ── Actions ───────────────────────────────────────────────────
-  createLoan(): void        { 
-     this.router.navigate(['create-loan']);
-   }
+  openCreateModal(): void {
+    this.loanForm.reset();
+    this.isModalOpen = true;
+  }
+
+  closeModal(): void {
+    this.isModalOpen = false;
+  }
+
+  handleOverlayClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) this.closeModal();
+  }
+
   viewLoan(loan: any): void { console.log('View', loan); }
   editLoan(loan: any): void { console.log('Edit', loan); }
-  exportData(): void        { console.log('Export'); }
+  exportData(): void { console.log('Export'); }
 
   // ── Theme ─────────────────────────────────────────────────────
   toggleTheme(): void {
@@ -117,7 +167,7 @@ export class LoanListComponent implements OnInit {
 
   // ── Helpers ───────────────────────────────────────────────────
   trackById(_: number, loan: any): any { return loan.loanId; }
-  min(a: number, b: number): number    { return Math.min(a, b); }
+  min(a: number, b: number): number { return Math.min(a, b); }
 
   getAvatarColor(userId: string): string {
     const idx = (userId?.length ?? 0) % this.avatarPalette.length;

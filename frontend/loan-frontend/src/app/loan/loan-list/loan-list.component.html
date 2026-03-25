@@ -10,23 +10,28 @@
       </div>
       <div class="page-header-actions">
         <button (click)="toggleTheme()" class="btn btn-ghost btn-icon" title="Toggle theme">
-          <svg *ngIf="isDark" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          <svg *ngIf="isDark" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
           </svg>
-          <svg *ngIf="!isDark" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          <svg *ngIf="!isDark" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
-        <button (click)="createLoan()" class="btn btn-primary">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        <button (click)="openCreateModal()" class="btn btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
           </svg>
           New Loan
         </button>
@@ -68,17 +73,13 @@
         </div>
         <div class="toolbar-right">
           <div class="search-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input
-              type="text"
-              class="input"
-              placeholder="Search loans…"
-              [(ngModel)]="searchQuery"
-              (input)="onSearch()"
-            />
+            <input type="text" class="input" placeholder="Search loans…" [(ngModel)]="searchQuery"
+              (input)="onSearch()" />
           </div>
           <select class="input" [(ngModel)]="statusFilter" (change)="onFilterChange()">
             <option value="">All Status</option>
@@ -87,11 +88,11 @@
             <option value="REJECTED">Rejected</option>
           </select>
           <button (click)="exportData()" class="btn btn-secondary btn-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
             Export
           </button>
@@ -118,14 +119,30 @@
             <!-- Loading skeletons -->
             <ng-container *ngIf="isLoading">
               <tr *ngFor="let _ of skeletonRows">
-                <td><div class="skeleton-line" style="width:5rem"></div></td>
-                <td><div class="skeleton-line" style="width:7rem"></div></td>
-                <td class="r"><div class="skeleton-line" style="width:5rem;margin-left:auto"></div></td>
-                <td class="r"><div class="skeleton-line" style="width:3rem;margin-left:auto"></div></td>
-                <td class="r"><div class="skeleton-line" style="width:4rem;margin-left:auto"></div></td>
-                <td class="r"><div class="skeleton-line" style="width:5rem;margin-left:auto"></div></td>
-                <td><div class="skeleton-line" style="width:5rem;border-radius:9999px"></div></td>
-                <td><div class="skeleton-line" style="width:4rem"></div></td>
+                <td>
+                  <div class="skeleton-line" style="width:5rem"></div>
+                </td>
+                <td>
+                  <div class="skeleton-line" style="width:7rem"></div>
+                </td>
+                <td class="r">
+                  <div class="skeleton-line" style="width:5rem;margin-left:auto"></div>
+                </td>
+                <td class="r">
+                  <div class="skeleton-line" style="width:3rem;margin-left:auto"></div>
+                </td>
+                <td class="r">
+                  <div class="skeleton-line" style="width:4rem;margin-left:auto"></div>
+                </td>
+                <td class="r">
+                  <div class="skeleton-line" style="width:5rem;margin-left:auto"></div>
+                </td>
+                <td>
+                  <div class="skeleton-line" style="width:5rem;border-radius:9999px"></div>
+                </td>
+                <td>
+                  <div class="skeleton-line" style="width:4rem"></div>
+                </td>
               </tr>
             </ng-container>
 
@@ -157,17 +174,17 @@
                 <td>
                   <div class="row-actions">
                     <button (click)="viewLoan(loan)" class="btn btn-ghost btn-sm" title="View">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                        <circle cx="12" cy="12" r="3"/>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
                       </svg>
                     </button>
                     <button (click)="editLoan(loan)" class="btn btn-ghost btn-sm" title="Edit">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                       </svg>
                     </button>
                   </div>
@@ -178,10 +195,10 @@
               <tr *ngIf="loans.length === 0">
                 <td colspan="8">
                   <div class="empty-state">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="2" y="5" width="20" height="14" rx="2"/>
-                      <line x1="2" y1="10" x2="22" y2="10"/>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="5" width="20" height="14" rx="2" />
+                      <line x1="2" y1="10" x2="22" y2="10" />
                     </svg>
                     <p class="empty-title">No loans found</p>
                     <p class="empty-sub">Try adjusting your search or filters</p>
@@ -202,9 +219,9 @@
 
         <div class="pag-controls">
           <button class="pag-btn pag-nav" (click)="prevPage()" [disabled]="page === 0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 18 9 12 15 6"/>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
             </svg>
             Prev
           </button>
@@ -217,9 +234,9 @@
 
           <button class="pag-btn pag-nav" (click)="nextPage()" [disabled]="page >= totalPages - 1">
             Next
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"/>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
             </svg>
           </button>
         </div>
@@ -236,5 +253,98 @@
       </div>
 
     </div><!-- /card -->
+  </div>
+</div>
+
+<!-- ── CREATE LOAN MODAL ── -->
+<div *ngIf="isModalOpen" class="modal-overlay" (click)="handleOverlayClick($event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" (click)="$event.stopPropagation()">
+    <button class="modal-close" (click)="closeModal()" aria-label="Close">&#x2715;</button>
+
+    <div class="modal-header">
+      <div class="modal-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+      </div>
+      <div>
+        <p class="modal-title" id="modalTitle">New Loan Application</p>
+        <p class="modal-subtitle">Fill in the details to create a loan</p>
+      </div>
+    </div>
+
+    <form [formGroup]="loanForm" (ngSubmit)="submitLoan()" autocomplete="off">
+
+      <div class="form-grid">
+        <div class="form-field" [class.invalid]="isInvalid('userId')">
+          <label class="field-label" for="userId">User ID</label>
+          <div class="field-input-wrap">
+            <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <input id="userId" type="number" class="field-input" formControlName="userId" placeholder="e.g. 1001" />
+          </div>
+          <p class="field-error" *ngIf="isInvalid('userId')">User ID is required</p>
+        </div>
+
+        <div class="form-field" [class.invalid]="isInvalid('loanAmount')">
+          <label class="field-label" for="loanAmount">Loan Amount</label>
+          <div class="field-input-wrap">
+            <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+            <input id="loanAmount" type="number" class="field-input" formControlName="loanAmount"
+              placeholder="e.g. 50000" />
+          </div>
+          <p class="field-error" *ngIf="isInvalid('loanAmount')">Enter a valid loan amount</p>
+        </div>
+      </div>
+
+
+
+      <div class="form-field" [class.invalid]="isInvalid('tenureMonths')">
+        <label class="field-label" for="tenureMonths">Tenure</label>
+        <div class="field-input-wrap">
+          <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <input id="tenureMonths" type="number" class="field-input has-suffix" formControlName="tenureMonths"
+            placeholder="e.g. 24" />
+          <span class="field-suffix">mo</span>
+        </div>
+        <p class="field-error" *ngIf="isInvalid('tenureMonths')">Enter tenure in months</p>
+      </div>
+
+
+      <div class="emi-preview mt-4" *ngIf="estimatedEmi > 0">
+        <div class="emi-preview-row">
+          <span class="emi-label">Estimated Monthly EMI</span>
+          <span class="emi-value">{{ estimatedEmi | currency }}</span>
+        </div>
+        <p class="emi-note">Based on reducing balance method</p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" (click)="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-submit" [disabled]="loanForm.invalid">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          Create Loan
+        </button>
+      </div>
+
+    </form>
   </div>
 </div>

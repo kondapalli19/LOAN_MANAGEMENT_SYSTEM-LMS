@@ -31,8 +31,6 @@ public class LoanEntity {
     @Column(name = "loan_amount", nullable = false)
     private BigDecimal loanAmount;
 
-    @NotNull
-    @DecimalMin(value = "0.01")
     @Column(name = "interest_rate", nullable = false)
     private BigDecimal interestRate;
 

@@ -27,6 +27,8 @@ public class LoanServiceImpl implements LoanService {
     @Override
     public LoanEntity createLoan(LoanEntity loan) {
 
+        loan.setInterestRate(new BigDecimal("8.5"));
+
         // 🔥 Calculate EMI before saving
         BigDecimal emi = emiCalculatorService.calculateEmi(
                 loan.getLoanAmount(),
