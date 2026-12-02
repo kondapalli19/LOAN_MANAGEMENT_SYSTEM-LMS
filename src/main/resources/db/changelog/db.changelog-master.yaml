@@ -1,0 +1,14 @@
+databaseChangeLog:
+
+  - include:
+      file: db/changelog/changes/001-add-loan-index.yaml
+  - include:
+      file: db/changelog/changes/002-add-loan-version.yaml
+  - include:
+      file: db/changelog/changes/003-add-idempotency-request.yaml
+  - include:
+      file: db/changelog/changes/004-add-repayment.yaml
+  - include:
+      file: db/changelog/changes/005-add-shedlock.yaml
+  - include:
+      file: db/changelog/changes/006-add-outbox-event.yaml

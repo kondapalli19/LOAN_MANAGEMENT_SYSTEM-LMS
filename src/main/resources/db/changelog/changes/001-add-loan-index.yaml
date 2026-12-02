@@ -1,0 +1,13 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: 001-add-loan-user-index
+      author: koyal
+
+      changes:
+        - createIndex:
+            indexName: idx_loan_user_id
+            tableName: loan
+            columns:
+              - column:
+                  name: user_id

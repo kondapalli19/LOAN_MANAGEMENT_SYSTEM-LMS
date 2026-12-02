@@ -1,28 +1,53 @@
-# ===== JAVA / SPRING =====
+# ===== BUILD ARTIFACTS =====
 target/
-*.log
+build/
+dist/
+out/
+.angular/
+coverage/
 *.class
 *.jar
 *.war
+*.ear
+*.log
 
 # ===== MAVEN =====
 .mvn/
 !/.mvn/wrapper/maven-wrapper.jar
+HELP.md
 
 # ===== NODE / ANGULAR =====
 node_modules/
-dist/
-.angular/
-coverage/
+.npm/
+.pnp.*
 
-# ===== IDE =====
+# ===== IDEs =====
 .idea/
-.vscode/
+*.iws
 *.iml
+*.ipr
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.project
+.classpath
+.factorypath
+.apt_generated
+.settings/
+.springBeans
+.sts4-cache/
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
 
 # ===== OS =====
 .DS_Store
 Thumbs.db
 
-# ===== ENV =====
+# ===== ENV & SECRETS =====
 .env
+.env.*
+!.env.example
