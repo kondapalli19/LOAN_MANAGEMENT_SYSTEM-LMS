@@ -1,0 +1,67 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-add-repayment
+      author: koyal
+      changes:
+
+        - addColumn:
+            tableName: loan
+            columns:
+              - column:
+                  name: outstanding_amount
+                  type: DECIMAL(19,2)
+
+        - update:
+            tableName: loan
+            columns:
+              - column:
+                  name: outstanding_amount
+                  valueNumeric: 0
+            where: outstanding_amount IS NULL
+
+        - addNotNullConstraint:
+            tableName: loan
+            columnName: outstanding_amount
+            columnDataType: DECIMAL(19,2)
+
+        - createTable:
+            tableName: repayment
+            columns:
+              - column:
+                  name: repayment_id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: loan_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: amount
+                  type: DECIMAL(19,2)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: repayment_date
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: status
+                  type: VARCHAR(30)
+                  constraints:
+                    nullable: false
+
+        - createIndex:
+            tableName: repayment
+            indexName: idx_repayment_loan_id
+            columns:
+              - column:
+                  name: loan_id

@@ -1,0 +1,106 @@
+server:
+  port: 8082
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/loan_db
+    username: admin
+    password: admin123!
+
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 2000
+      idle-timeout: 30000
+      max-lifetime: 1800000
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  cors:
+    allowed-origins:
+      - "http://localhost:4200"
+      - "http://localhost:4201"
+    allowed-methods:
+      - POST
+      - PUT
+      - PATCH
+      - GET
+      - OPTIONS
+      - DELETE
+    allowed-headers:
+#      - Authorization
+#      - Content-Type
+#      - Accept
+      - x-fapi-auth-date
+      - x-fapi-customer-ip-address
+      - x-fapi-interaction-id
+#      - x-time-zone
+#    exposed-headers:
+#      - Authorization
+    allow-credentials: true
+    max-age: 3600
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+    consumer:
+      group-id: loan-management-consumer
+      auto-offset-reset: earliest
+
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+
+app:
+  instance-id: ${INSTANCE_ID:local}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - metrics
+
+loan:
+  interest-rate: 8.5          # percent, same unit as your EmiCalculatorService
+  eligibility:
+    min-credit-score: 650
+    max-dti: 0.50
+  documents:
+    allowed-content-types:
+      - application/pdf
+      - image/jpeg
+      - image/png
+    required-for-approval:
+      - ID_PROOF
+      - INCOME_PROOF
