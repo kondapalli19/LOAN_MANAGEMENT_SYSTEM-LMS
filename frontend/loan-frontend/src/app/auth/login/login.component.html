@@ -1,0 +1,43 @@
+<div class="login-wrapper">
+  <form class="login-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <h1>Welcome back</h1>
+    <p class="subtitle">Sign in to your loan account</p>
+
+    @if (justRegistered) {
+      <div class="success" role="status">Account created. Please sign in.</div>
+    }
+
+    @if (errorMessage()) {
+      <div class="alert" role="alert">{{ errorMessage() }}</div>
+    }
+
+    <label for="username">Username</label>
+    <input id="username" type="text" formControlName="username"
+           autocomplete="username" placeholder="Enter your username"
+           [class.invalid]="username.invalid && username.touched" />
+    @if (username.touched && username.errors?.['required']) {
+      <small class="error">Username is required.</small>
+    }
+
+    <label for="password">Password</label>
+    <div class="password-field">
+      <input id="password" [type]="showPassword() ? 'text' : 'password'"
+             formControlName="password" autocomplete="current-password"
+             [class.invalid]="password.invalid && password.touched" />
+      <button type="button" class="toggle" (click)="showPassword.set(!showPassword())">
+        {{ showPassword() ? 'Hide' : 'Show' }}
+      </button>
+    </div>
+    @if (password.touched && password.errors?.['required']) {
+      <small class="error">Password is required.</small>
+    }
+
+    <button type="submit" class="submit" [disabled]="loading()">
+      {{ loading() ? 'Signing in…' : 'Sign in' }}
+    </button>
+
+    <p class="footer">
+      Don't have an account? <a routerLink="/register">Register</a>
+    </p>
+  </form>
+</div>

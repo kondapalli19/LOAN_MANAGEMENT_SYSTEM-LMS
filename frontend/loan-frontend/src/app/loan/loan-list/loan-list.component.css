@@ -752,3 +752,11 @@ select.pag-select {
   opacity: 0.4;
   cursor: not-allowed;
 }
+.user-chip {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(59, 110, 245, 0.1);
+  color: #3b6ef5;
+}

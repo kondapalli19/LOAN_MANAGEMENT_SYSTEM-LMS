@@ -1,0 +1,152 @@
+<div class="page">
+
+  <!-- Loading state -->
+  <div class="state-panel" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading loan details…</p>
+  </div>
+
+  <!-- Load error state -->
+  <div class="state-panel state-panel--error" *ngIf="!isLoading && loadError">
+    <p class="state-title">Something went wrong</p>
+    <p class="state-message">{{ loadError }}</p>
+    <button class="btn btn-primary" (click)="retry()">Try again</button>
+  </div>
+
+  <!-- Form -->
+  <form *ngIf="!isLoading && !loadError && loan" [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <header class="page-header">
+      <div class="page-header__left">
+        <button type="button" class="icon-btn" (click)="cancel()" aria-label="Back to loans">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div>
+          <div class="title-row">
+            <h1>Edit Loan #{{ loan.loanId }}</h1>
+          </div>
+          <p class="subtitle">Update the amount and tenure of this loan account</p>
+        </div>
+      </div>
+
+      <div class="page-header__actions">
+        <button type="button" class="btn btn-ghost" (click)="cancel()" [disabled]="isSaving">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="isSaving">
+          <svg *ngIf="!isSaving" width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="btn-spinner" *ngIf="isSaving"></span>
+          {{ isSaving ? 'Saving…' : 'Save Changes' }}
+        </button>
+      </div>
+    </header>
+
+    <div class="banner banner--error" *ngIf="saveError">{{ saveError }}</div>
+    <div class="banner banner--success" *ngIf="saveSuccess">Loan updated successfully.</div>
+
+    <!-- Loan terms -->
+    <section class="stat-grid">
+
+      <!-- Editable: amount -->
+      <div class="stat-card">
+        <label class="stat-label" for="loanAmount">Loan Amount</label>
+        <div class="input-prefix">
+          <span>₹</span>
+          <input
+            id="loanAmount"
+            type="number"
+            step="0.01"
+            formControlName="loanAmount"
+            [class.invalid]="f['loanAmount'].invalid && f['loanAmount'].touched" />
+        </div>
+        <span class="field-error" *ngIf="f['loanAmount'].invalid && f['loanAmount'].touched">
+          Enter a valid amount
+        </span>
+      </div>
+
+      <!-- Read-only: interest rate -->
+      <div class="stat-card">
+        <label class="stat-label" for="interestRate">Interest Rate</label>
+        <div class="input-suffix">
+          <input id="interestRate" type="number" formControlName="interestRate" />
+          <span>%</span>
+        </div>
+      </div>
+
+      <!-- Editable: tenure -->
+      <div class="stat-card">
+        <label class="stat-label" for="tenureMonths">Tenure</label>
+        <div class="input-suffix">
+          <input
+            id="tenureMonths"
+            type="number"
+            formControlName="tenureMonths"
+            [class.invalid]="f['tenureMonths'].invalid && f['tenureMonths'].touched" />
+          <span>mo</span>
+        </div>
+        <span class="field-error" *ngIf="f['tenureMonths'].invalid && f['tenureMonths'].touched">
+          Enter valid tenure
+        </span>
+      </div>
+
+      <!-- Read-only: EMI, plus live estimate -->
+      <div class="stat-card">
+        <label class="stat-label" for="emiAmount">EMI / Month</label>
+        <div class="input-prefix">
+          <span>₹</span>
+          <input id="emiAmount" type="number" formControlName="emiAmount" />
+        </div>
+        <span class="status-hint" *ngIf="estimatedEmi > 0">
+          Estimated after save: {{ estimatedEmi | currency:'INR' }}
+        </span>
+      </div>
+    </section>
+
+    <div class="content-grid">
+
+      <!-- Borrower + details (read-only) -->
+      <section class="panel">
+        <h2 class="panel-title">Borrower</h2>
+        <div class="borrower">
+          <div class="avatar">{{ loan.userId }}</div>
+          <div class="field field--grow">
+            <label for="userId">User ID</label>
+            <input id="userId" type="text" formControlName="userId" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="outstandingAmount">Outstanding amount</label>
+          <div class="input-prefix">
+            <span>₹</span>
+            <input id="outstandingAmount" type="number" formControlName="outstandingAmount" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Status (read-only) -->
+      <section class="panel">
+        <h2 class="panel-title">Status</h2>
+
+        <div class="field">
+          <label for="status">Loan status</label>
+          <input id="status" type="text" formControlName="status" />
+        </div>
+
+        <div class="status-preview">
+          <span class="badge" [ngClass]="'status-' + (loan.status ?? 'pending').toLowerCase()">
+            <span class="badge-dot"></span>{{ loan.status }}
+          </span>
+          <p class="status-hint">
+            Status changes are made with Approve / Reject on the loan list.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </form>
+</div>

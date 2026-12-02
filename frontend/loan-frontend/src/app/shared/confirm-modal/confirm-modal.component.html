@@ -1,0 +1,98 @@
+<div *ngIf="isOpen"
+  class="fixed inset-0 flex items-center justify-center z-[1000]">
+  <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+  <div
+    class="modal-container w-full max-w-md bg-surface-card rounded-xl shadow-card p-6 relative border border-surface-border transform transition-all duration-300 scale-95 animate-in fade-in-90 zoom-in-90">
+
+    <!-- Close button -->
+    <button (click)="onCancel()"
+      class="absolute top-4 right-4 text-content p-1 hover:bg-surface-hover rounded-md transition-colors duration-200">
+      <div class="close-icon"></div>
+    </button>
+
+    <!-- Icon -->
+    <div class="flex justify-center mb-4">
+      <div *ngIf="type != 'Delete'"
+        class="w-16 h-16 rounded-full flex items-center justify-center"
+        [ngClass]="{'bg-green-100':type === 'Verify', 'bg-red-100':type === 'Reject', 'bg-blue-100':type === 'Lock', 'bg-amber-100':type === 'Warning'}">
+        <svg *ngIf="type === 'Verify'" xmlns="http://www.w3.org/2000/svg"
+          class="h-8 w-8 text-green-600" fill="none"
+          viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <svg *ngIf="type === 'DeleteVerify'" xmlns="http://www.w3.org/2000/svg"
+          class="h-8 w-8 text-green-600" fill="none"
+          viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <svg *ngIf="type === 'Reject'" xmlns="http://www.w3.org/2000/svg"
+          class="h-8 w-8 text-red-600" fill="none"
+          viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M6 18L18 6M6 6l12 12" />
+        </svg>
+        <svg *ngIf="type === 'Lock'" xmlns="http://www.w3.org/2000/svg"
+          class="h-8 w-8 text-blue-600"
+          fill="currentColor" viewBox="0 0 16 16">
+          <path stroke-width="1"
+            d="M8 0a4 4 0 0 1 4 4v2.05a2.5 2.5 0 0 1 2 2.45v5a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 13.5v-5a2.5 2.5 0 0 1 2-2.45V4a4 4 0 0 1 4-4M4.5 7A1.5 1.5 0 0 0 3 8.5v5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 11.5 7zM8 1a3 3 0 0 0-3 3v2h6V4a3 3 0 0 0-3-3" />
+        </svg>
+        <svg *ngIf="type === 'Warning'" xmlns="http://www.w3.org/2000/svg"
+          class="h-8 w-8 text-amber-600"
+          fill="currentColor" viewBox="0 0 16 16">
+          <path
+            d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z" />
+          <path
+            d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z" />
+        </svg>
+        <svg *ngIf="type === 'Publish'" xmlns="http://www.w3.org/2000/svg"
+          class="h-8 w-8 text-indigo-600" fill="none"
+          viewBox="0 0 24 24" stroke="currentColor">
+          <circle cx="12" cy="12" r="10" stroke-width="2" />
+
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M2 12h20" />
+        </svg>
+      </div>
+      <img *ngIf="type === 'Delete'" class="delete-gif w-24 h-24 mx-auto mb-4"
+        src="./assets/img/delete.gif"
+        alt="Loading animation" />
+    </div>
+
+    <!-- Title -->
+    <h3 class="text-xl text-content font-semibold mb-2 text-center">{{ heading
+      }}</h3>
+
+    <!-- Dynamic message -->
+    <div class="text-content mb-6 text-center word-wrap"
+      [innerHTML]="description"></div>
+
+    <ng-container [ngTemplateOutlet]="rejectionReasonTemplate"></ng-container>
+
+    <!-- Buttons -->
+    <div class="flex justify-center gap-4">
+      <button
+        class="px-4 py-2 border border-surface-border text-content rounded-md hover:bg-surface-hover transition-colors duration-200"
+        (click)="onCancel()">
+        {{ cancelText }}
+      </button>
+      <button
+        *ngIf="type === 'DeleteVerify'"
+        class="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors duration-200"
+        (click)="onReject()">
+        {{ rejectText || 'Reject' }}
+      </button>
+      <button
+        class="px-4 py-2 text-white rounded-md transition-colors duration-200"
+        [ngClass]="{'bg-green-500 hover:bg-green-600':type === 'Verify'|| type === 'DeleteVerify', 'bg-red-500 hover:bg-red-600':type === 'Reject' || type === 'Delete', 'bg-blue-500 hover:bg-blue-600':type === 'Lock' || 'Publish', 'bg-amber-500 hover:bg-amber-600':type === 'Warning'}"
+        (click)="onConfirm()">
+        {{ confirmText }}
+      </button>
+    </div>
+  </div>
+</div>

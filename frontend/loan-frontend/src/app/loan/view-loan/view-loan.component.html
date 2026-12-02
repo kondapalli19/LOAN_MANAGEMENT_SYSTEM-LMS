@@ -1,0 +1,123 @@
+<div class="page">
+
+  <!-- Loading state -->
+  <div class="state-panel" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading loan details…</p>
+  </div>
+
+  <!-- Error state -->
+  <div class="state-panel state-panel--error" *ngIf="!isLoading && errorMessage">
+    <p class="state-title">Something went wrong</p>
+    <p class="state-message">{{ errorMessage }}</p>
+    <button class="btn btn-primary" (click)="retry()">Try again</button>
+  </div>
+
+  <!-- Loaded content -->
+  <ng-container *ngIf="!isLoading && !errorMessage && loan">
+
+    <header class="page-header">
+      <div class="page-header__left">
+        <button class="icon-btn" (click)="goBack()" aria-label="Back to all loans">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div>
+          <div class="title-row">
+            <h1>Loan #{{ loan.loanId }}</h1>
+            <span class="badge" [ngClass]="statusClass">
+              <span class="badge-dot"></span>{{ loan.status }}
+            </span>
+          </div>
+          <p class="subtitle">Details and repayment overview for this loan account</p>
+        </div>
+      </div>
+
+      <div class="page-header__actions">
+        <button class="btn btn-primary" (click)="editLoan()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <path d="M11 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-5M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Edit Loan
+        </button>
+      </div>
+    </header>
+
+    <!-- Summary stat cards -->
+    <section class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-label">Loan Amount</span>
+        <span class="stat-value">{{ loan.loanAmount | currency:'INR':'symbol':'1.2-2' }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Interest Rate</span>
+        <span class="stat-value">{{ loan.interestRate }}%</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Tenure</span>
+        <span class="stat-value">{{ loan.tenureMonths }} mo</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">EMI / Month</span>
+        <span class="stat-value">{{ loan.emiAmount | currency:'INR':'symbol':'1.2-2' }}</span>
+      </div>
+    </section>
+
+    <div class="content-grid">
+
+      <!-- Borrower + loan info -->
+      <section class="panel">
+        <h2 class="panel-title">Borrower</h2>
+        <div class="borrower">
+          <div class="avatar">{{ initials }}</div>
+          <div>
+            <p class="borrower-name">User #{{ loan.userId }}</p>
+            <p class="borrower-id">Loan account #{{ loan.loanId }}</p>
+          </div>
+        </div>
+
+        <dl class="info-list">
+          <div class="info-row">
+            <dt>Created on</dt>
+            <dd>{{ loan.createdDate ? (loan.createdDate | date:'mediumDate') : '—' }}</dd>
+          </div>
+          <div class="info-row">
+            <dt>Active</dt>
+            <dd>{{ loan.active ? 'Yes' : 'No' }}</dd>
+          </div>
+          <div class="info-row">
+            <dt>Outstanding amount</dt>
+            <dd>{{ loan.outstandingAmount | currency:'INR':'symbol':'1.2-2' }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Repayment progress -->
+      <section class="panel">
+        <h2 class="panel-title">Repayment Progress</h2>
+
+        <div class="progress-header">
+          <span class="progress-value">{{ progressPercent }}%</span>
+          <span class="progress-caption">of principal repaid</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" [style.width.%]="progressPercent"></div>
+        </div>
+
+        <dl class="info-list">
+          <div class="info-row">
+            <dt>Total repayable</dt>
+            <dd>{{ ((loan.emiAmount ?? 0) * loan.tenureMonths) | currency:'INR':'symbol':'1.2-2' }}</dd>
+          </div>
+          <div class="info-row">
+            <dt>Total interest</dt>
+            <dd>{{ ((loan.emiAmount ?? 0) * loan.tenureMonths - loan.loanAmount) | currency:'INR':'symbol':'1.2-2' }}</dd>
+          </div>
+        </dl>
+      </section>
+
+    </div>
+  </ng-container>
+</div>

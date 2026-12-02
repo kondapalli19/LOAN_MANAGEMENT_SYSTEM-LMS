@@ -1,0 +1,54 @@
+<div class="login-wrapper">
+    <form class="login-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h1>Create account</h1>
+      <p class="subtitle">Register to check eligibility and manage your loans</p>
+  
+      @if (errorMessage()) {
+        <div class="alert" role="alert">{{ errorMessage() }}</div>
+      }
+  
+      <label for="username">Username</label>
+      <input id="username" type="text" formControlName="username"
+             autocomplete="username" placeholder="Choose a username"
+             [class.invalid]="username.invalid && username.touched" />
+      @if (username.touched && username.errors) {
+        <small class="error">Username is required.</small>
+      }
+  
+      <label for="password">Password</label>
+      <div class="password-field">
+        <input id="password" [type]="showPassword() ? 'text' : 'password'"
+               formControlName="password" autocomplete="new-password"
+               [class.invalid]="password.invalid && password.touched" />
+        <button type="button" class="toggle" (click)="showPassword.set(!showPassword())">
+          {{ showPassword() ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+      @if (password.touched && password.errors) {
+        <small class="error">
+          @if (password.errors['required']) { Password is required. }
+          @else if (password.errors['minlength']) { At least 8 characters. }
+        </small>
+      }
+  
+      <label for="confirmPassword">Confirm password</label>
+      <input id="confirmPassword" [type]="showPassword() ? 'text' : 'password'"
+             formControlName="confirmPassword" autocomplete="new-password"
+             [class.invalid]="(confirmPassword.touched && confirmPassword.invalid) || (confirmPassword.touched && form.errors?.['mismatch'])" />
+      @if (confirmPassword.touched) {
+        @if (confirmPassword.errors?.['required']) {
+          <small class="error">Please confirm your password.</small>
+        } @else if (form.errors?.['mismatch']) {
+          <small class="error">Passwords do not match.</small>
+        }
+      }
+  
+      <button type="submit" class="submit" [disabled]="loading()">
+        {{ loading() ? 'Creating account…' : 'Create account' }}
+      </button>
+  
+      <p class="footer">
+        Already have an account? <a routerLink="/login">Sign in</a>
+      </p>
+    </form>
+  </div>

@@ -1,0 +1,72 @@
+<div class="page">
+    <header class="page-header">
+      <button type="button" class="icon-btn" (click)="goBack()" aria-label="Back to loans">‹</button>
+      <div>
+        <h1>Check Loan Eligibility</h1>
+        <p class="subtitle">Find out how much you can borrow before you apply</p>
+      </div>
+    </header>
+  
+    <div class="banner banner--error" *ngIf="errorMessage">{{ errorMessage }}</div>
+  
+    <div class="layout">
+      <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  
+        <div class="field" [class.invalid]="isInvalid('requestedAmount')">
+          <label for="requestedAmount">Requested amount (₹)</label>
+          <input id="requestedAmount" type="number" formControlName="requestedAmount" placeholder="e.g. 500000" />
+          <small class="field-error" *ngIf="isInvalid('requestedAmount')">Minimum ₹1,000</small>
+        </div>
+  
+        <div class="field" [class.invalid]="isInvalid('tenureMonths')">
+          <label for="tenureMonths">Tenure (months)</label>
+          <input id="tenureMonths" type="number" formControlName="tenureMonths" placeholder="3 to 360" />
+          <small class="field-error" *ngIf="isInvalid('tenureMonths')">Enter 3 to 360 months</small>
+        </div>
+  
+        <div class="field" [class.invalid]="isInvalid('monthlyIncome')">
+          <label for="monthlyIncome">Monthly income (₹)</label>
+          <input id="monthlyIncome" type="number" formControlName="monthlyIncome" />
+          <small class="field-error" *ngIf="isInvalid('monthlyIncome')">Enter your monthly income</small>
+        </div>
+  
+        <div class="field" [class.invalid]="isInvalid('existingMonthlyObligations')">
+          <label for="obligations">Existing monthly EMIs / obligations (₹)</label>
+          <input id="obligations" type="number" formControlName="existingMonthlyObligations" />
+          <small class="field-error" *ngIf="isInvalid('existingMonthlyObligations')">Cannot be negative</small>
+        </div>
+  
+        <div class="field" [class.invalid]="isInvalid('creditScore')">
+          <label for="creditScore">Credit score <span class="optional">(optional)</span></label>
+          <input id="creditScore" type="number" formControlName="creditScore" placeholder="300 to 900" />
+          <small class="field-error" *ngIf="isInvalid('creditScore')">Enter a score between 300 and 900</small>
+        </div>
+  
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" (click)="reset()" [disabled]="isChecking">Reset</button>
+          <button type="submit" class="btn btn-primary" [disabled]="isChecking">
+            {{ isChecking ? 'Checking…' : 'Check Eligibility' }}
+          </button>
+        </div>
+      </form>
+  
+      <!-- Result -->
+      <section class="card result" *ngIf="result">
+        <div class="verdict" *ngIf="result.eligible !== undefined"
+             [class.verdict--yes]="result.eligible" [class.verdict--no]="!result.eligible">
+          {{ result.eligible ? '✓ You are eligible' : '✕ Not eligible right now' }}
+        </div>
+  
+        <p class="reason" *ngIf="result.reason || result.message">
+          {{ result.reason || result.message }}
+        </p>
+  
+        <dl class="info-list">
+          <div class="info-row" *ngFor="let e of resultEntries">
+            <dt>{{ e.key }}</dt>
+            <dd>{{ e.value }}</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </div>
